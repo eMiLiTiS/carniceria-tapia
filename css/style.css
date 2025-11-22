@@ -1,0 +1,612 @@
+/* TIPOGRAFÍA CLÁSICA */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Arvo:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #ffffff;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* -------------------------
+   HEADER – ESTILO CARNICERÍA
+-------------------------- */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: white;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 5px solid #c40000;
+    border-top: 5px solid #c40000;
+}
+
+.logo img {
+    width: 80px;
+    /* un poco más pequeño */
+    height: auto;
+}
+
+/* MENÚ ESCRITORIO */
+.nav {
+    display: flex;
+    gap: 28px;
+    /* más espacio entre enlaces */
+}
+
+.nav a {
+    text-decoration: none;
+    color: #c40000;
+    font-size: 16px;
+    /* reducido para que no se corte */
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: black;
+}
+
+/* -------------------------------
+   BOTÓN HAMBURGUESA ANIMADO
+------------------------------- */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 40px;
+    gap: 6px;
+    z-index: 2000;
+    margin-right: 35px;    /* ← NUEVO: separarlo del borde derecho */
+    justify-content: space-between;
+    padding-right: 15px;    /* ← más aire en la derecha */
+}
+
+.hamburger {
+    position: relative;
+    /* se queda dentro del header */
+}
+
+.hamburger span {
+    height: 4px;
+    width: 100%;
+    background: #c40000 !important;
+    border-radius: 5px;
+    transition: 0.4s;
+}
+
+/* ANIMACIÓN */
+.hamburger.open span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* -------------------------------
+   MENÚ MÓVIL - NUEVO BREAKPOINT
+------------------------------- */
+
+@media (max-width: 1800px) {
+
+    .nav {
+        position: fixed;
+        top: 90px;
+        right: -100%;
+        background: white;
+        flex-direction: column;
+        width: 220px;
+        padding: 25px;
+        gap: 20px;
+        border-left: 4px solid #c40000;
+        transition: 0.4s ease;
+    }
+
+    .nav a {
+        font-size: 16px;
+        text-align: right;
+    }
+
+    .nav.active {
+        right: 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* -------------------------
+   SECCIONES
+-------------------------- */
+
+.section {
+    padding: 120px 20px 60px;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    padding-top: 150px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    letter-spacing: 1px;
+    font-family: 'Arvo', serif;
+}
+
+.section h2 {
+    color: #c40000;
+    font-family: 'Arvo', serif;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* -------------------------
+   GALERÍA – RESPONSIVE + HOVER
+-------------------------- */
+
+.galeria {
+    display: flex;
+    height: 20rem;
+    gap: 1rem;
+}
+
+.galeria div {
+    flex: 1;
+    border-radius: 1rem;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    background-position: center center;
+    transition: all 0.8s cubic-bezier(0.25, 0.4, 0.45, 1.4);
+}
+
+/* Imágenes de la galería */
+.galeria .img1 {
+    background-image: url('../img/pastos.jpg');
+}
+
+.galeria .img2 {
+    background-image: url('../img/vaca-hija.jpg');
+}
+
+.galeria .img3 {
+    background-image: url('../img/vaca-puesta-sol.jpg');
+}
+
+.galeria .img4 {
+    background-image: url('../img/foto-vacas.jpg');
+}
+
+.galeria div:hover {
+    flex: 5;
+}
+
+@media (max-width: 768px) {
+    .galeria {
+        height: 12rem;
+    }
+}
+
+/* -------------------------
+   MAPA RESPONSIVE
+-------------------------- */
+
+.mapa iframe {
+    width: 100%;
+    height: 300px;
+    border: 4px solid #c40000;
+    border-radius: 10px;
+}
+
+/* -------------------------
+   WHATSAPP FLOTANTE
+-------------------------- */
+
+.whatsapp {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #25d366;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.whatsapp:hover {
+    background: #1ca956;
+}
+
+/* -------------------------
+   FOOTER – VERSION FINAL LIMPIA
+-------------------------- */
+
+.footer {
+    background: #000;
+    color: #fff;
+    padding: 50px 30px;
+    margin-top: 60px;
+
+    /* Animación */
+    opacity: 0; 
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.footer.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    text-align: left;
+    margin-bottom: 30px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-col h3,
+.footer-col h4 {
+    color: #c40000;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #c40000;
+}
+
+/* Enlaces legales */
+.footer-legal a,
+.legal-link {
+    display: inline-flex !important;
+    width: auto !important;
+    max-width: fit-content !important;
+    border-bottom: none !important;
+}
+
+.footer-legal a:hover,
+.legal-link:hover {
+    text-decoration: underline;
+    background: none !important;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+@media (max-width: 500px) {
+    .footer-grid {
+        gap: 20px;
+    }
+}
+
+/* MODALES LEGALES */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    padding: 40px 15px;
+}
+
+.modal-content {
+    max-width: 600px;
+    background: #fff;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+    animation: modalPop 0.35s ease;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@keyframes modalPop {
+    0% { opacity: 0; transform: translateY(-30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* -------------------------
+    BANNER DE COOKIES
+-------------------------- */
+
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: center;      /* CENTRA TODO */
+    align-items: center;
+    gap: 20px;                     /* Separación entre texto y botón */
+    z-index: 4000;
+    font-size: 15px;
+    flex-wrap: wrap;               /* MUY IMPORTANTE para móviles */
+    animation: slideUp 0.5s ease;
+}
+
+.cookie-banner p {
+    margin: 0;
+}
+
+.cookie-banner a {
+    color: #c40000;
+    text-decoration: underline;
+}
+
+.cookie-banner button {
+    background: #c40000;
+    border: none;
+    padding: 8px 16px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.cookie-banner button:hover {
+    background: #a60000;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* --------------------------------------------
+    ANIMACIONES GENERALES DE SCROLL (REVEAL)
+--------------------------------------------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ----------------------------------------
+   SECCIÓN SOBRE NOSOTROS (DISEÑO PREMIUM)
+----------------------------------------- */
+
+.about {
+    padding: 120px 20px;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1 1 500px;
+    text-align: left;
+}
+
+.about-text h2 {
+    color: #c40000;
+    font-family: 'Arvo', serif;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.divider {
+    width: 60px;
+    height: 6px;
+    background: #c40000;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.about-text em {
+    font-style: italic;
+    color: #c40000;
+}
+
+.about-image {
+    flex: 1 1 400px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    object-fit: cover;
+}
+
+/* -------------------------
+   SECCIÓN NAVIDAD 2025
+-------------------------- */
+
+.navidad-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.navidad h2 {
+    color: #c40000;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.navidad .intro {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.navidad-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.navidad-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 6px solid #c40000;
+    font-size: 18px;
+}
+
+.navidad-list li.especial {
+    border-left: 6px solid #b11515;
+    background: #fff4f4;
+}
+
+.navidad-list span {
+    font-weight: bold;
+    color: #c40000;
+}
+
+.nota {
+    font-size: 16px;
+    color: #444;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.horario-navidad {
+    margin-top: 20px;
+    font-size: 17px;
+    background: #ffe5e5;
+    padding: 12px 15px;
+    border-left: 4px solid #c40000;
+    border-radius: 6px;
+}
+
+.contacto-navidad {
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.contacto-navidad h3 {
+    color: #c40000;
+    margin-bottom: 10px;
+}
+
+.btn-pdf {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #c40000;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-pdf:hover {
+    background: #950000;
+}
+
+/* Fondo decorativo Navidad */
+.navidad {
+    background-image: url('../img/navidad-bg.png'); /* pon aquí el nombre del archivo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 120px 20px;
+    position: relative;
+}
+
+/* Capa blanca semitransparente para leer bien */
+.navidad::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.87);    
+    -webkit-backdrop-filter: blur(1px);/* Soporte Safari / iOS */    
+    backdrop-filter: blur(1px);/* Soporte moderno */
+    z-index: 1;
+}
+
+/* Para que el contenido quede por encima */
+.navidad-container {
+    position: relative;
+    z-index: 2;
+}
+
+.navidad-list li {
+    transition: 0.25s ease;
+}
+
+.navidad-list li:hover {
+    transform: translateX(6px);
+    background: #fff0f0;
+}
+
+.footer-col p {
+    margin: 4px 0;
+}
